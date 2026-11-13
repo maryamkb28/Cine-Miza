@@ -1,0 +1,7 @@
+requests
+python-dotenv
+flask
+mysql-connector-python
+scikit-learn
+pandas
+numpy
