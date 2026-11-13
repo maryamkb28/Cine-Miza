@@ -15,7 +15,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $auth = new AuthService();
     if ($auth->login($email, $password)) {
-        header('Location: /cinemiza/index.php?page=home');
+        // --- LOGIQUE DE REDIRECTION INTELLIGENTE ---
+        $db = Database::getInstance();
+        $stmt = $db->prepare("SELECT COUNT(*) FROM user_preferences WHERE user_id = ?");
+        $stmt->execute([$_SESSION['user_id']]);
+        $hasPrefs = $stmt->fetchColumn() > 0;
+
+        if (!$hasPrefs) {
+            // Pas de préférences -> Direction le Quiz
+            header('Location: /cinemiza/index.php?page=quiz');
+        } else {
+            // Déjà des préférences -> Direction l'Accueil
+            header('Location: /cinemiza/index.php?page=home');
+        }
         exit;
     }
     $error = 'Email ou mot de passe incorrect.';

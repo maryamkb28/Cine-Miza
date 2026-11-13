@@ -3,7 +3,7 @@ require_once __DIR__ . '/../../../core/bootstrap.php';
 
 // Si l'utilisateur est déjà connecté, on le redirige
 if (isset($_SESSION['user_id'])) {
-    header('Location: /cinemiza/index.php?page=dashboard');
+    header('Location: /cinemiza/index.php?page=home');
     exit;
 }
 
@@ -27,7 +27,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $auth = new AuthService();
         if ($auth->register($username, $firstname, $lastname, $email, $password)) {
-            header('Location: login.php');
+            // --- CONNEXION AUTOMATIQUE + REDIRECTION QUIZ ---
+            $auth->login($email, $password);
+            header('Location: /cinemiza/index.php?page=quiz');
             exit;
         } else {
             $error = 'Cet email est déjà utilisé.';
