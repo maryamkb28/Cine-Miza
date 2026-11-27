@@ -180,17 +180,28 @@
     text-decoration: none;
 }
 .auth-switch a:hover { color: var(--accent); }
-
+/* --- LIEN RETOUR À L'ACCUEIL (STYLISÉ EN BOUTON) --- */
 .auth-back {
-    margin-top: 22px;
+    display: inline-block;
+    margin-top: 25px;
+    padding: 10px 24px;
     font-size: 14px;
-    font-weight: 600;
-    color: var(--primary);
-    text-decoration: none;
-    transition: color .2s;
+    font-weight: 700;
+    color: var(--primary) !important;
+    background: #ffffff;
+    border: 2px solid var(--primary);
+    border-radius: 50px;
+    text-decoration: none !important;
+    transition: all 0.3s ease;
+    text-align: center;
 }
-.auth-back:hover { color: var(--accent); }
 
+.auth-back:hover {
+    background: var(--primary);
+    color: #ffffff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(45, 77, 62, 0.2);
+}
 @media (max-width: 480px) {
     .auth-card { padding: 28px 22px 24px; }
     .auth-brand h1 { font-size: 30px; }

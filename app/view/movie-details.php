@@ -19,23 +19,43 @@ if (!$movie) {
     <div class="movie-details-info">
         <h1><?= htmlspecialchars($movie->title) ?></h1>
 
-
         <div class="movie-meta">
             <span class="rating">⭐ <?= $movie->vote_average ?>/10</span>
             <span>📅 <?= htmlspecialchars($movie->release_date) ?></span>
             <span>🎭 <?= htmlspecialchars($movie->genres) ?></span>
         </div>
 
-     <div class="movie-overview">
-         <h3>📖 Synopsis</h3>
-         <p>
-             <?= !empty($movie->overview) ? htmlspecialchars($movie->overview) : "Aucune description disponible pour ce film." ?>
-         </p>
-     </div>
+        <div class="movie-overview">
+            <h3>📖 Synopsis</h3>
+            <p>
+                <?= !empty($movie->overview) ? htmlspecialchars($movie->overview) : "Aucune description disponible pour ce film." ?>
+            </p>
+        </div>
 
-        <!-- Bouton pour ajouter aux favoris -->
-        <button class="btn-favorite" onclick="addToFavorites(<?= $movie->id ?>)">
-            ❤️ Ajouter aux favoris
-        </button>
+              <!-- ===== BOUTON BANDE ANNONCE YOUTUBE ===== -->
+              <?php if (!empty($movie->youtube_key)): ?>
+                  <div class="trailer-button-container">
+                      <a href="https://www.youtube.com/watch?v=<?= htmlspecialchars($movie->youtube_key) ?>"
+                         target="_blank"
+                         class="btn-trailer">
+                         ▶️ Voir la bande-annonce
+                      </a>
+                  </div>
+              <?php endif; ?>
+
+        <!-- ===== BOUTONS D'ACTION ===== -->
+        <div class="movie-actions">
+            <!-- Bouton Ajouter aux favoris -->
+            <button class="btn-favorite" onclick="addToFavorites(<?= $movie->id ?>)">
+                ❤️ Ajouter aux favoris
+            </button>
+
+            <!-- Bouton Regarder sur Hitv (Lien de recherche Google pour éviter l'erreur DNS) -->
+            <a href="https://www.google.com/search?q=regarder+<?= urlencode($movie->title) ?>+streaming"
+               target="_blank"
+               class="btn-hitv">
+                🍿 Chercher sur le Web
+            </a>
+        </div>
     </div>
 </div>

@@ -26,19 +26,44 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Admin - CineMiza</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin - CinéMiza</title>
     <link rel="stylesheet" href="/cinemiza/app/css/style.css">
-    <link rel="stylesheet" href="/cinemiza/app/css/auth.css">
+    <link rel="stylesheet" href="/cinemiza/app/css/auth.css?v=<?= time() ?>">
 </head>
-<body>
-    <h2 style="text-align:center; margin-top: 50px; color: var(--primary);">🛡️ Espace Administrateur</h2>
-    <?php if ($error): ?>
-        <p class="error" style="text-align:center; max-width:400px; margin: 20px auto;"><?= $error ?></p>
-    <?php endif; ?>
-    <form method="POST">
-        <input type="email" name="email" placeholder="Email Admin" required>
-        <input type="password" name="password" placeholder="Mot de passe" required>
-        <button type="submit">Se connecter</button>
-    </form>
+<body class="auth-body">
+
+    <main class="auth-wrapper">
+        <div class="auth-brand">
+            <div class="auth-brand-icon">🛡️</div>
+            <h1>Ciné<span>Miza</span> Admin</h1>
+            <p>Espace réservé aux administrateurs.</p>
+        </div>
+
+        <div class="auth-card">
+            <h2>Connexion Administrateur</h2>
+
+            <?php if ($error): ?>
+                <div class="auth-alert" role="alert">⚠️ <?= htmlspecialchars($error) ?></div>
+            <?php endif; ?>
+
+            <form method="POST" class="auth-form">
+                <div class="auth-field">
+                    <label for="email">Email Admin</label>
+                    <input type="email" id="email" name="email" placeholder="admin@cinemiza.com" required autofocus>
+                </div>
+
+                <div class="auth-field">
+                    <label for="password">Mot de passe</label>
+                    <input type="password" id="password" name="password" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="auth-submit">Se connecter</button>
+            </form>
+        </div>
+
+        <a href="/cinemiza/index.php" class="auth-back">← Retour à l'accueil</a>
+    </main>
+
 </body>
 </html>

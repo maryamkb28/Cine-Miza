@@ -1,0 +1,6 @@
+﻿Core/secrets.php
+.env
+__pycache__/
+*.py[cod]
+.idea/
+*.log

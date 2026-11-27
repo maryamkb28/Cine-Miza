@@ -1,6 +1,6 @@
 <?php
 session_start();
-
+require_once __DIR__ . '/security.php';
 // Chemins absolus basés sur la racine du projet
 define('BASE_PATH', dirname(__DIR__));
 

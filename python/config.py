@@ -1,7 +1,12 @@
+
 import os
+from pathlib import Path
 from dotenv import load_dotenv
 
-load_dotenv(dotenv_path=os.path.join(os.path.dirname(__file__), '..', '.env'))
+BASE_DIR = Path(__file__).resolve().parent
+ENV_PATH = BASE_DIR.parent / ".env"
+
+load_dotenv(dotenv_path=ENV_PATH, override=True)
 
 DB_CONFIG = {
     'host': os.getenv('DB_HOST', 'localhost'),
@@ -11,3 +16,8 @@ DB_CONFIG = {
 }
 
 TMDB_BEARER_TOKEN = os.getenv('TMDB_BEARER_TOKEN')
+
+if not TMDB_BEARER_TOKEN:
+    raise ValueError("TMDB_BEARER_TOKEN introuvable dans .env")
+
+print("Configuration chargée avec succès.")

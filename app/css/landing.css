@@ -116,7 +116,7 @@ body.landing {
     max-width: 1300px;
     margin: 0 auto;
     padding: 20px 5%;
-    background-color: var(--lp-bg); /* <-- Force le fond sombre */
+
 }
 .lp-section h2 {
     font-size: 28px;
@@ -264,4 +264,111 @@ body.landing {
 @media (max-width: 700px) {
     .lp-card { flex-basis: 140px; }
     .lp-arrows { display: none; }
+}
+/* ===== SECTION CINEMA (Fond Dégradé Moderne) ===== */
+.lp-cinema-section {
+    position: relative;
+    background-image: url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?q=80&w=2070&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    padding: 80px 5%;
+    max-width: 100%;
+    margin: 0;
+}
+
+.lp-cinema-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(11, 21, 17, 0.5); /* Voile à 50% pour voir l'image */
+    z-index: 1;
+}
+
+.lp-cinema-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(11, 21, 17, 0.8);
+    z-index: 1;
+}
+
+/* On remet le contenu au-dessus */
+.lp-cinema-section > * {
+    position: relative;
+    z-index: 2;
+    max-width: 1300px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.lp-cinema-section h2 {
+    color: var(--lp-accent); /* Titre en Bronze */
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 32px;
+}
+
+/* Les cartes de films (Affiches) */
+.lp-cinema-section .lp-card {
+    background: #121c17; /* Un vert très sombre pour la carte */
+    border: 1px solid rgba(181, 138, 90, 0.2); /* Bordure bronze discrète */
+    border-radius: 12px;
+    padding: 10px;
+    transition: all 0.3s ease;
+}
+
+.lp-cinema-section .lp-card:hover {
+    border-color: var(--lp-accent);
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+.lp-cinema-section .lp-card-info h3 {
+    color: #fff;
+    text-align: center;
+}
+
+.lp-cinema-section .lp-card-info span {
+    display: block;
+    text-align: center;
+    color: var(--lp-accent);
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* Les boutons de genres */
+.lp-cinema-section .lp-genres {
+    justify-content: center;
+    gap: 15px;
+}
+
+.lp-cinema-section .lp-genre {
+    background: rgba(45, 77, 62, 0.6); /* Vert Forêt semi-transparent */
+    border: 1px solid rgba(181, 138, 90, 0.3);
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+.lp-cinema-section .lp-genre:hover {
+    background: var(--lp-accent);
+    color: var(--lp-bg);
+    border-color: var(--lp-accent);
+    transform: translateY(-2px);
+}
+/* Les cartes "Comment ça marche" */
+.lp-cinema-section .lp-step {
+    background: rgba(255, 255, 255, 0.05); /* Fond semi-transparent */
+    backdrop-filter: blur(10px); /* Effet verre */
+    border: 1px solid rgba(181, 138, 90, 0.3); /* Bordure bronze */
+    border-radius: 16px;
+    padding: 28px 24px;
+}
+
+.lp-cinema-section .lp-step h3 {
+    color: #ffffff;
+}
+
+.lp-cinema-section .lp-step p {
+    color: rgba(255, 255, 255, 0.75);
 }

@@ -26,10 +26,11 @@
     <a href="/cinemiza/index.php?page=quiz">
         🎯 Quiz
     </a>
-
+     <a href="/cinemiza/index.php?page=assistant">🤖 Assistant</a>
         <a href="/cinemiza/index.php?page=profile">
             👤 Profil
         </a>
+
 
         <?php if (isset($_SESSION['user_id'])): ?>
 
