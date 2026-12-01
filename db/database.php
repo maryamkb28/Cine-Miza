@@ -1,24 +1,33 @@
+
 <?php
 class Database {
     private static $instance = null;
     private $conn;
 
     private function __construct() {
-        // Chargement des variables d'environnement
         $env = parse_ini_file(__DIR__ . '/../.env');
 
         try {
+            $dsn = "mysql:host={$env['DB_HOST']};"
+                 . "port={$env['DB_PORT']};"
+                 . "dbname={$env['DB_NAME']};"
+                 . "charset=utf8mb4";
+
             $this->conn = new PDO(
-                "mysql:host={$env['DB_HOST']};dbname={$env['DB_NAME']};charset=utf8mb4",
+                $dsn,
                 $env['DB_USER'],
                 $env['DB_PASSWORD'],
                 [
                     PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-                    PDO::ATTR_EMULATE_PREPARES => false // Option ajoutée pour le LIMIT
+                    PDO::ATTR_EMULATE_PREPARES => false,
+                    PDO::MYSQL_ATTR_SSL_CA => $env['DB_SSL_CA'],
+                    PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT => true
                 ]
             );
+
         } catch (PDOException $e) {
-            die("Erreur DB: " . $e->getMessage());
+            error_log("Database connection error: " . $e->getMessage());
+            die("Erreur de connexion à la base de données.");
         }
     }
 

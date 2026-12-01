@@ -1,6 +1,15 @@
 <?php
 require_once __DIR__ . '/../../../core/bootstrap.php';
-$auth = new AuthService();
-$auth->logout();
-header('Location: /cinemiza/index.php'); // Redirection vers la page d'accueil
+
+$_SESSION = [];
+
+if (ini_get('session.use_cookies')) {
+    $p = session_get_cookie_params();
+    setcookie(session_name(), '', time() - 42000,
+        $p['path'], $p['domain'], $p['secure'], $p['httponly']);
+}
+
+session_destroy();
+
+header('Location: /cinemiza/app/cnx/user/login.php');
 exit;

@@ -4,16 +4,23 @@ if (!isset($_SESSION['user_id'])) {
     exit;
 }
 
-// Liste des genres (identique à celle des films)
 $genresList = ['Action', 'Aventure', 'Animation', 'Comédie', 'Crime', 'Documentaire', 'Drame', 'Familial', 'Fantastique', 'Histoire', 'Horreur', 'Musique', 'Mystère', 'Romance', 'Science-Fiction', 'Téléfilm', 'Thriller', 'Guerre', 'Western'];
 
-// Ici, vous devriez récupérer les préférences actuelles de l'utilisateur depuis la base
-// Pour l'instant, on simule avec un tableau vide
-$userPrefs = [];
+// Préférences déjà enregistrées (cases pré-cochées)
+$userPrefs = (new PreferenceService())->getGenres((int) $_SESSION['user_id']);
 ?>
 
 <div class="container">
     <h1 class="page-title">⚙️ Mes préférences</h1>
+
+    <?php if (isset($_GET['error'])): ?>
+        <div style="background:#fee;border:1px solid #c00;padding:12px;border-radius:8px;margin-bottom:20px;">
+            ⚠️ Enregistrement impossible.<br>
+            <small><?= htmlspecialchars($_SESSION['pref_debug'] ?? 'Choisis au moins un genre.') ?></small>
+        </div>
+        <?php unset($_SESSION['pref_debug']); ?>
+    <?php endif; ?>
+
     <p style="margin-bottom: 30px; color: var(--text-muted);">
         Sélectionnez vos genres préférés pour que nous puissions vous recommander les meilleurs films.
     </p>
@@ -22,9 +29,9 @@ $userPrefs = [];
         <div class="genres-checkbox-grid">
             <?php foreach ($genresList as $genre): ?>
                 <label class="genre-checkbox-label">
-                    <input type="checkbox" name="genres[]" value="<?= $genre ?>"
-                        <?= in_array($genre, $userPrefs) ? 'checked' : '' ?>>
-                    <span><?= $genre ?></span>
+                    <input type="checkbox" name="genres[]" value="<?= htmlspecialchars($genre) ?>"
+                        <?= in_array($genre, $userPrefs, true) ? 'checked' : '' ?>>
+                    <span><?= htmlspecialchars($genre) ?></span>
                 </label>
             <?php endforeach; ?>
         </div>

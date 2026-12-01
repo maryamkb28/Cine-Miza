@@ -5,29 +5,30 @@ if (!isset($_SESSION['user_id'])) {
     header('Location: /cinemiza/app/cnx/user/login.php');
     exit;
 }
-if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !verifyCsrf()) {
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: /cinemiza/index.php?page=preferences');
     exit;
 }
 
-$userId = (int)$_SESSION['user_id'];
+$genres  = $_POST['genres'] ?? [];
+$service = new PreferenceService();
+$debug   = '';
 
-// Nettoyage : uniquement des chaînes courtes, sans doublons, 20 max
-$genres = array_filter((array)($_POST['genres'] ?? []), fn($g) => is_string($g) && $g !== '' && mb_strlen($g) <= 50);
-$genres = array_slice(array_values(array_unique($genres)), 0, 20);
-
-$db = Database::getInstance();
 try {
-    $db->beginTransaction();
-    $db->prepare("DELETE FROM user_preferences WHERE user_id = ?")->execute([$userId]);
-    $stmt = $db->prepare("INSERT INTO user_preferences (user_id, genre) VALUES (?, ?)");
-    foreach ($genres as $genre) {
-        $stmt->execute([$userId, $genre]);
+    $ok = $service->save((int) $_SESSION['user_id'], is_array($genres) ? $genres : []);
+    if (!$ok) {
+        $debug = 'Choisis au moins un genre.';
     }
-    $db->commit();
 } catch (Throwable $e) {
-    if ($db->inTransaction()) $db->rollBack();
+    $ok    = false;
+    $debug = $e->getMessage();   // à retirer en production
 }
 
-header('Location: /cinemiza/index.php?page=recommendations');
+if ($ok) {
+    header('Location: /cinemiza/index.php?page=home');
+} else {
+    $_SESSION['pref_debug'] = $debug;
+    header('Location: /cinemiza/index.php?page=preferences&error=1');
+}
 exit;

@@ -1,0 +1,80 @@
+:root {
+    --ivory: #f4efdf;
+    --forest: #2d4d3e;
+    --bronze: #b58a5a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+.wl-body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--ivory);
+    color: var(--forest);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 16px;
+}
+
+.wl-wrapper { width: 100%; max-width: 980px; text-align: center; }
+
+.wl-brand { font-size: 28px; font-weight: 800; margin-bottom: 28px; }
+.wl-brand span { color: var(--bronze); }
+
+.wl-wrapper h1 { font-size: 38px; font-weight: 800; margin-bottom: 8px; }
+.wl-sub { font-size: 18px; opacity: .75; margin-bottom: 40px; }
+
+.wl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+}
+
+.wl-card {
+    position: relative;
+    background: #fff;
+    border: 2px solid transparent;
+    border-radius: 20px;
+    padding: 34px 24px 26px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 6px 20px rgba(45, 77, 62, .10);
+    transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+.wl-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--bronze);
+    box-shadow: 0 14px 30px rgba(45, 77, 62, .18);
+}
+
+.wl-icon { font-size: 52px; margin-bottom: 14px; }
+.wl-card h2 { font-size: 22px; margin-bottom: 10px; }
+.wl-card p { font-size: 15px; line-height: 1.5; opacity: .75; margin-bottom: 20px; }
+
+.wl-go { color: var(--bronze); font-weight: 600; }
+
+.wl-badge {
+    position: absolute;
+    top: 14px; right: 14px;
+    background: var(--forest);
+    color: var(--ivory);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.wl-skip {
+    display: inline-block;
+    margin-top: 34px;
+    color: var(--forest);
+    opacity: .65;
+    text-decoration: none;
+    font-size: 15px;
+}
+.wl-skip:hover { opacity: 1; text-decoration: underline; }
+
+@media (max-width: 600px) {
+    .wl-wrapper h1 { font-size: 28px; }
+}

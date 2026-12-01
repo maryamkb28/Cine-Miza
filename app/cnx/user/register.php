@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($auth->register($username, $firstname, $lastname, $email, $password)) {
             // --- CONNEXION AUTOMATIQUE + REDIRECTION QUIZ ---
             $auth->login($email, $password);
-            header('Location: /cinemiza/index.php?page=quiz');
+           header('Location: /cinemiza/index.php?page=welcome');
             exit;
         } else {
             $error = 'Cet email est déjà utilisé.';

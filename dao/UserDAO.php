@@ -10,18 +10,44 @@ class UserDAO {
         return $row ? new User($row) : null;
     }
 
-    public function create(User $user) {
-        // On insère dans les colonnes exactes de votre base
-        $stmt = $this->db->prepare("INSERT INTO users (username, email, password_hash, firstname, lastname, role) VALUES (?, ?, ?, ?, ?, ?)");
-        return $stmt->execute([
+   
+public function create(User $user) {
+    try {
+        $this->db->beginTransaction();
+
+        // Générer un nouvel ID compatible avec TiDB
+        $this->db->exec("INSERT INTO user_id_generator VALUES (NULL)");
+        $id = (int) $this->db->lastInsertId();
+
+        // Insérer le nouvel utilisateur
+        $stmt = $this->db->prepare(
+            "INSERT INTO users (id, username, email, password_hash, firstname, lastname, role)
+             VALUES (?, ?, ?, ?, ?, ?, ?)"
+        );
+
+        $success = $stmt->execute([
+            $id,
             $user->username,
             $user->email,
-            $user->password, // Qui contient déjà le hash
+            $user->password,
             $user->firstname,
             $user->lastname,
             $user->role
         ]);
+
+        $this->db->commit();
+        return $success;
+
+    } catch (Throwable $e) {
+        if ($this->db->inTransaction()) {
+            $this->db->rollBack();
+        }
+
+        error_log('UserDAO::create ' . $e->getMessage());
+        return false;
     }
+}
+
 
     /* ===================== Espace admin ===================== */
 

@@ -17,7 +17,7 @@ $page = $_GET['page'] ?? ($isAdmin ? 'admin_dashboard' : 'home');
 
 $allowedPages = array_merge([
     'home', 'movies', 'movie-details', 'recommendations', 'favorites',
-    'profile', 'preferences', 'quiz', 'assistant', 'dashboard'
+    'profile', 'preferences', 'quiz', 'assistant', 'dashboard', 'welcome'
 ], $adminPages);
 
 if (!in_array($page, $allowedPages, true)) {
@@ -32,8 +32,15 @@ if ($isAdminPage && !$isAdmin) {
     exit;
 }
 
-// Première connexion : seulement pour les utilisateurs normaux
-$onboardingPages = ['preferences', 'quiz'];
+// ===== PAGE DE CHOIX (sans navbar, ni header, ni footer) =====
+if ($page === 'welcome') {
+    include __DIR__ . '/app/view/welcome.php';
+    exit;
+}
+
+// Première connexion : seulement pour les utilisateurs normaux.
+// Ces pages restent accessibles même sans préférences (c'est le choix de l'utilisateur).
+$onboardingPages = ['preferences', 'quiz', 'assistant'];
 
 if (!$isAdmin && !in_array($page, $onboardingPages, true)) {
     $db = Database::getInstance();
@@ -41,7 +48,8 @@ if (!$isAdmin && !in_array($page, $onboardingPages, true)) {
     $stmt->execute([$_SESSION['user_id']]);
 
     if ((int) $stmt->fetchColumn() === 0) {
-        header('Location: /cinemiza/index.php?page=preferences');
+        // Pas de préférences -> on lui propose le choix (au lieu de l'envoyer direct aux préférences)
+        header('Location: /cinemiza/index.php?page=welcome');
         exit;
     }
 }
